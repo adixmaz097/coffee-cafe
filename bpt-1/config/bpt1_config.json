@@ -1,0 +1,54 @@
+{
+  "model_name": "BPT-1",
+  "description": "2.5B BitNet b1.58 (W1.58A8) Transformer with Chain-of-Thought prompting. Built only from arXiv:2402.17764, arXiv:2504.12285, arXiv:2201.11903.",
+  "params_billion": 2.5,
+  "architecture": {
+    "type": "Transformer",
+    "layers": 24,
+    "d_model": 2048,
+    "ffn_dim": 8192,
+    "ffn_activation": "relu2",
+    "attention_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 64,
+    "position_embedding": "rope",
+    "normalization": "subln",
+    "bias": false,
+    "tied_embeddings": true,
+    "vocab_size": 128256,
+    "context_len": 8192,
+    "tokenizer": "llama3_bpe"
+  },
+  "bitlinear": {
+    "weight_bits": 1.58,
+    "weight_values": [-1, 0, 1],
+    "weight_quant": "absmean",
+    "activation_bits": 8,
+    "activation_quant": "absmax_per_token",
+    "scheme": "W1.58A8",
+    "ste": true,
+    "inference_kernel": "xnor_popcnt_uint64"
+  },
+  "training": {
+    "phases": ["pretrain", "sft", "dpo"],
+    "pretrain_tokens": 4000000000000,
+    "lr_schedule": "two_stage_cosine_cooldown",
+    "weight_decay_schedule": "cosine_to_0.1_then_0",
+    "data_mix": ["DCLM", "FineWeb-EDU", "synthetic_math", "code"],
+    "sft_data": ["WildChat", "LMSYS-Chat-1M", "WizardLM-Evol-Instruct", "SlimOrca", "cot_reasoning_traces"]
+  },
+  "cot": {
+    "enabled": true,
+    "method": "few_shot_prompting",
+    "exemplars": 8,
+    "instruction": "Let's think step by step.",
+    "format": "<reasoning>...</reasoning><answer>...</answer>",
+    "sft_triple": ["input", "chain_of_thought", "output"]
+  },
+  "inference": {
+    "runtime": "bitnet.cpp_style_cpp17",
+    "format": "gguf",
+    "device": "cpu",
+    "batch_size": 1
+  }
+}

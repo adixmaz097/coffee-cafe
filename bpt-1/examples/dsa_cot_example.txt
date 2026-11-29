@@ -1,0 +1,27 @@
+BPT-1 CoT Example — DSA (Wei et al. pattern: input -> chain -> output)
+
+Q: Find the second largest number in array [4, 1, 7, 3, 7, 2] and write C++ code. Explain step by step.
+
+<think>
+Step 1: Largest number in the array is 7.
+Step 2: Scan again ignoring 7. Largest remaining value is 4.
+Step 3: Second largest is 4. Time O(n), space O(1).
+Step 4: C++ code uses one pass tracking largest and second_largest.
+</think>
+
+<answer>
+4
+
+```cpp
+#include <vector>
+#include <climits>
+int secondLargest(std::vector<int>& a) {
+    int l = INT_MIN, s = INT_MIN;
+    for (int x : a) {
+        if (x > l) { s = l; l = x; }
+        else if (x > s && x != l) { s = x; }
+    }
+    return s;
+}
+```
+</answer>
