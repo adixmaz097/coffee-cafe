@@ -3,6 +3,7 @@
 #include "bpt1/training.h"
 #include "bpt1/bitlinear.h"
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -90,6 +91,11 @@ float run_training(const TrainConfig& cfg) {
     }
 
     // Write checkpoint header (prod: packed 1.58-bit GGUF-style, see export)
+    {
+        std::error_code ec;
+        std::filesystem::path p(cfg.out_path);
+        if (p.has_parent_path()) std::filesystem::create_directories(p.parent_path(), ec);
+    }
     std::ofstream out(cfg.out_path, std::ios::binary);
     if (out) {
         out.write("BPT1BIN", 7);
