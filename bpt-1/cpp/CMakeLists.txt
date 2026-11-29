@@ -19,4 +19,5 @@ add_executable(bpt1_demo
   src/bitlinear.cpp
   src/transformer.cpp
   src/cot.cpp
+  src/training.cpp
 )

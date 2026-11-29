@@ -19,7 +19,7 @@ void rope_apply(std::vector<float>& q, std::vector<float>& k, int pos, float the
 struct TransformerBlock {
     Config cfg;
     // BitLinear weights are stored packed (1.58-bit) at inference;
-    // FP32 master weights are kept for training (see python/model.py).
+    // FP32 master weights are kept for training (see training.h).
     // Here we keep FP32 stubs so the demo forward pass is runnable.
     std::vector<float> wq, wk, wv, wo;   // attention (BitLinear)
     std::vector<float> w1, w2;           // FFN ReLU2 (BitLinear)

@@ -19,7 +19,7 @@ CoT data: Wei et al. (arXiv:2201.11903v6).
 - **Data:** WildChat, LMSYS-Chat-1M, WizardLM Evol-Instruct, SlimOrca
   + synthetic reasoning/instruction data.
 - **CoT mix:** Add `(input, chain_of_thought, output)` triples for math,
-  DSA, and code (see `python/cot_data.py`). This is how BPT-1 learns to
+  DSA, and code (see `training.cpp::load_cot_file`). This is how BPT-1 learns to
   reason step-by-step instead of answering directly.
 
 ## Phase 3 — DPO
@@ -32,7 +32,7 @@ Direct Preference Optimization on instruction/preference pairs.
 - **bf16 master** (`bitnet-b1.58-2B-4T-bf16` style) for training.
 - **1.58-bit packed** (`bitnet-b1.58-2B-4T` style) for inference.
 - **GGUF** for `bitnet.cpp` CPU inference.
-See `python/export_gguf.py`.
+Export packs FP32 master weights to 1.58-bit (see `bitlinear.cpp::pack_ternary`).
 
 ## Evaluation targets (2B4T Table 1, 2B model)
 

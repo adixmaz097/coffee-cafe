@@ -28,7 +28,7 @@ Each SFT sample is a triple `(input, chain_of_thought, output)`:
 </answer>
 ```
 
-See `python/cot_data.py::format_cot_sample`. DSA/code examples teach:
+See `training.cpp::load_cot_file`. DSA/code examples teach:
 problem analysis → approach → complexity → code → test.
 
 ### B. Inference (few-shot prompting)
